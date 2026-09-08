@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Michael J. Roberts</title>
+    <!-- Bootstrap -->
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../css/styles.css" rel="stylesheet">
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style>
+        .selection {
+            margin-right: 5px;
+            margin-bottom: 10px;
+        }
+
+        .selection>select {
+            width: 100%;
+        }
+
+        #graph {
+            margin-bottom: 20px;
+        }
+
+        .summary-stats .stat {
+            margin-bottom: 25px;
+            color: #31708F;
+        }
+
+        .summary-stats .stat>p {
+            color: #000;
+        }
+
+        .summary-stats hr {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVIGATION BEGIN -->
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle hidden-lg-up pull-left" data-toggle="collapse" data-target="#nav-collapse" aria-expanded="false">
+                <span class="sr-only">Toggle Navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#">Michael J. Roberts</a>
+            </div>
+
+            <div class="collapse navbar-collapse navbar-toggleable-md" id="nav-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="#">Home</a></li>
+                    <li><a href="../publications.html">Publications</a></li>
+                    <li><a href="../workingpapers.html">Working Papers</a></li>
+                    <li><a href="../outreach.html">Outreach</a></li>
+                    <li><a href="../coauthors.html">Coauthors</a></li>
+                    <li><a href="../links.html">Links</a></li>
+                    <li><a href="http://uhero.hawaii.edu/145">WEER</a></li>
+                    <li><a href="http://seagrant.soest.hawaii.edu">UH Sea Grant</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- END NAVIGATION -->
+
+    <!-- BEGIN PAGE CONTENT -->
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="selection">
+                    <label for="theta">Demand Elasticity
+                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="Overall demand elasticity captures substitution between electricity and all other goods">
+                            <i class="fa fa-question-circle-o" aria-hidden="true"></i>
+                        </a>
+                    </label>
+                    <select name="theta" id="theta">
+                        <option value="01">0.1</option>
+                        <option value="05">0.5</option>
+                        <option value="09">0.9</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+                <div class="selection">
+                    <label for="load">Base Load
+                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="Load assumption used as a baseline">
+                            <i class="fa fa-question-circle-o" aria-hidden="true"></i>
+                        </a>
+                    </label>
+                    <select name="load" id="load">
+                        <option value="load2007">2007</option>
+                        <option value="load2045" selected="selected">2045</option>
+                    </select>
+                </div>
+                <div class="selection">
+                    <label for="ev">Electric Vehicle Share
+                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="Electric Vehicle share of total vehicle fleet">
+                            <i class="fa fa-question-circle-o" aria-hidden="true"></i>
+                        </a>
+                    </label>
+                    <select name="ev" id="ev">
+                        <option value="ev2016">0.5%</option>
+                        <option value="evhalf" selected="selected">50%</option>
+                        <option value="evfull">100%</option>
+                    </select>
+                </div>
+                <div class="selection">
+                    <label for="gen">Policy Scenario</label>
+                    <select name="gen" id="gen">
+                        <option value="fossil">Fossil</option>
+                        <option value="rps">100% Renewable</option>
+                        <option value="free">Unconstrained</option>
+                    </select>
+                </div>
+                <div class="selection">
+                    <label for="cost">Input Cost
+                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="Input cost assumption">
+                            <i class="fa fa-question-circle-o" aria-hidden="true"></i>
+                        </a>
+                    </label>
+                    <select name="cost" id="cost">
+                        <option value="current">Current</option>
+                        <option value="future" selected="selected">Future</option>
+                    </select>
+                </div>
+                <div class="selection">
+                    <label for="pricing">Pricing</label>
+                    <select name="pricing" id="pricing">
+                        <option value="flat">Flat</option>
+                        <option value="dynamic">Dynamic</option>
+                    </select>
+                </div>
+                <div class="selection">
+                    <label for="flex">Inter-Hourly Substitution
+                        <a href="#" data-toggle="tooltip" data-placement="bottom" title="Inter-hourly elasticity of substitution captures substitution of electricity consumption between hours in a day.">
+                            <i class="fa fa-question-circle-o" aria-hidden="true"></i>
+                        </a>
+                    </label>
+                    <select name="flex" id="flex">
+                        <option value="scen1">Optimistic</option>
+                        <option value="scen2" selected="selected">Midline</option>
+                        <option value="scen3">Pessimistic</option>
+                    </select>
+                </div>
+                <div id="graph"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-md-6 summary-stats">
+                <p>
+                    <center><b>Baseline</b></center>
+                </p>
+                <div class="col-xs-12">
+                    <p>1. Share of renewable energy in total generation mix</p>
+                    <hr>
+                </div>
+                <div class="col-xs-12 stat">
+                    Renewable Share (%)
+                    <p id="base-rs"></p>
+                </div>
+                <div class="col-xs-12 ">
+                    <p>2. Variability in price and quantity</p>
+                    <hr>
+                </div>
+                <div class="col-xs-4 stat">
+                    Mean Price ($)
+                    <p id="base-mp"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    Mean Quantity (MW)
+                    <p id="base-mq"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    SD Price ($)
+                    <p id="base-sd"></p>
+                </div>
+                <div class="col-xs-12">
+                    <p>3. Changes in surpluses and Electric Vehicle cost relative to the baseline scenario</p>
+                    <hr>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; CS (%)
+                    <p id="base-cs"></p>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; EV Charging Cost (%)
+                    <p id="base-delta-ev"></p>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; PS (%)
+                    <p id="base-ps"></p>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; Total Surplus (%)
+                    <p id="base-ts"></p>
+                </div>
+                <div class="col-xs-12">
+                    <p>4. Changes in consumer surplus for each type of inter-hourly subsitutuion.</p>
+                    <hr>
+                </div>
+                <div class="col-xs-4 stat">
+                    &#916; CS Highflexible Customer (%)
+                    <p id="base-cs-high"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    &#916; CS Midflexible Customer (%)
+                    <p id="base-cs-mid"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    &#916; CS Inflexible Customer (%)
+                    <p id="base-cs-in"></p>
+                </div>
+                <div class="col-xs-12">
+                    <p>5. Value of having dynamic pricing instead of flat pricing.</p>
+                    <hr>
+                </div>
+                <div class="col-xs-12 stat">
+                    Value of Dynamic Pricing (%)
+                    <p id="base-value"></p>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-6 summary-stats">
+                <p>
+                    <center><b>Current Scenario</b></center>
+                </p>
+                <div class="col-xs-12">
+                    <p>1. Share of renewable energy in total generation mix</p>
+                    <hr>
+                </div>
+                <div class="col-xs-12 stat">
+                    Renewable Share (%)
+                    <p id="rs"></p>
+                </div>
+                <div class="col-xs-12 ">
+                    <p>2. Variability in price and quantity</p>
+                    <hr>
+                </div>
+                <div class="col-xs-4 stat">
+                    Mean Price ($)
+                    <p id="mp"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    Mean Quantity (MW)
+                    <p id="mq"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    SD Price ($)
+                    <p id="sd"></p>
+                </div>
+                <div class="col-xs-12">
+                    <p>3. Changes in surpluses and Electric Vehicle cost relative to the baseline scenario</p>
+                    <hr>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; CS (%)
+                    <p id="cs"></p>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; EV Charging Cost (%)
+                    <p id="delta-ev"></p>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; PS (%)
+                    <p id="ps"></p>
+                </div>
+                <div class="col-xs-6 stat">
+                    &#916; Total Surplus (%)
+                    <p id="ts"></p>
+                </div>
+                <div class="col-xs-12">
+                    <p>4. Changes in consumer surplus for each type of inter-hourly subsitutuion.</p>
+                    <hr>
+                </div>
+                <div class="col-xs-4 stat">
+                    &#916; CS Highflexible Customer (%)
+                    <p id="cs-high"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    &#916; CS Midflexible Customer (%)
+                    <p id="cs-mid"></p>
+                </div>
+                <div class="col-xs-4 stat">
+                    &#916; CS Inflexible Customer (%)
+                    <p id="cs-in"></p>
+                </div>
+                <div class="col-xs-12">
+                    <p>5. Value of having dynamic pricing instead of flat pricing.</p>
+                    <hr>
+                </div>
+                <div class="col-xs-12 stat">
+                    Value of Dynamic Pricing (%)
+                    <p id="value"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="../js/bootstrap.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/tether/1.4.3/js/tether.min.js"></script>
+    <script src="../js/jquery.csv.min.js"></script>
+    <script src="https://use.fontawesome.com/5d5327427a.js"></script>
+    <script>
+        // build file name based on options selected from dropdowns
+        let fileName = 'theta=';
+        $('select').each(function (index, s) {
+            fileName += $(s).val();
+        });
+        $('select').change(function () {
+            fileName = 'theta=';
+            $('select').each(function (index, s) {
+                fileName += $(s).val();
+            });
+            // Remove existing graph and replace with new file when changing selected options
+            $('embed').remove();
+            $('#graph').append('<embed src="./' + fileName + '.pdf" width="100%" height="650px" />')
+        });
+        $('#graph').append('<embed src="./' + fileName + '.pdf" width="100%" height="650px" />')
+        // get data for summary stats
+        $.ajax({
+            url: './ALLsummaryCSPS.csv',
+            async: true,
+            success: function (csv) {
+                // use jquery-csv library to parse csv file into arrays
+                data = $.csv.toArrays(csv);
+            },
+            dataType: 'text',
+            complete: function () {
+                const formatData = [];
+                const columns = data[0];
+                data.forEach((line) => {
+                    const lineObj = {};
+                    columns.forEach((column, cIndex) => {
+                        let key = column.replace(/\s+/g, '');
+                        key = key.replace(/-/g, '');
+                        lineObj[key] = line[cIndex];
+                    });
+                    formatData.push(lineObj);
+                });
+                // get and display stats for the baseline scenario
+                const baselineStats = formatData.find(d => d.theta === '0.1' && d.load === '2045' && d.ev === 'half' && d.category === 'fossil' && d.cost === 'future' && d.pricing === 'flat' && d.scen === 'Moderate')
+                displayBaselineStats(baselineStats);
+                // get values of options selected in the dropdown
+                let selectValues = getSelectValues();
+                // find stats that match the selected values
+                let stats = getStats(formatData, selectValues);
+                displayStats(stats);
+                $('select').change(function () {
+                    // update stats displayed when changing dropdowns
+                    selectValues = getSelectValues();
+                    stats = formatData.find(d => d.theta === selectValues.theta && d.load === selectValues.load && d.ev === selectValues.ev && d.category === selectValues.gen && d.cost === selectValues.cost && d.pricing === selectValues.pricing && d.scen === selectValues.flex);
+                    displayStats(stats);
+                });
+            }
+        });
+        getThetaVal = thetaVal => {
+            if (thetaVal === '01') {
+                return '0.1';
+            }
+            if (thetaVal === '05') {
+                return '0.5';
+            }
+            if (thetaVal === '09') {
+                return '0.9';
+            }
+            return thetaVal;
+        }
+        getGenVal = genVal => {
+            if (genVal === 'free') {
+                return 'unconst.';
+            }
+            if (genVal === 'rps') {
+                return '100% Renewable';
+            }
+            if (genVal === 'fossil') {
+                return 'fossil';
+            }
+        }
+        getFlexVal = flexVal => {
+            if (flexVal === 'scen1') {
+                return 'Optimistic';
+            }
+            if (flexVal === 'scen2') {
+                return 'Moderate';
+            }
+            if (flexVal === 'scen3') {
+                return 'Pessimistic';
+            }
+        }
+        getStats = (data, selected) => {
+            return data.find(d => d.theta === selected.theta && d.load === selected.load && d.ev === selected.ev && d.category === selected.gen && d.cost === selected.cost && d.pricing === selected.pricing && d.scen === selected.flex);
+        }
+        getSelectValues = () => {
+            const thetaVal = $('#theta').val();
+            const theta = getThetaVal(thetaVal);
+            const load = $('#load').val().substring(4);
+            const ev = $('#ev').val().substring(2);
+            const genVal = $('#gen').val();
+            const gen = getGenVal(genVal);
+            const cost = $('#cost').val();
+            const pricing = $('#pricing').val();
+            const flexVal = $('#flex').val();
+            const flex = getFlexVal(flexVal);
+            return {
+                theta: theta,
+                load: load,
+                ev: ev,
+                gen: gen,
+                cost: cost,
+                pricing: pricing,
+                flex: flex
+            };
+        }
+        displayStats = stats => {
+            $('#rs').text(stats.Renewable_Share);
+            $('#mp').text(stats.meanprice);
+            $('#mq').text(stats.meanquantity);
+            $('#sd').text(stats.sdprice);
+            $('#cs').text(stats.deltaCS);
+            $('#delta-ev').text(stats.deltaEVchargingcost);
+            $('#ps').text(stats.deltaPS);
+            $('#ts').text(stats.deltatotalsurplus);
+            $('#cs-high').text(stats.deltaCShighflexiblecustomer);
+            $('#cs-mid').text(stats.deltaCSmidflexiblecustomer);
+            $('#cs-in').text(stats.deltaCSinflexiblecustomer);
+            $('#value').text(stats.valueofdynamicpricing);
+        }
+        displayBaselineStats = stats => {
+            $('#base-rs').text(stats.Renewable_Share);
+            $('#base-mp').text(stats.meanprice);
+            $('#base-mq').text(stats.meanquantity);
+            $('#base-sd').text(stats.sdprice);
+            $('#base-cs').text(stats.deltaCS);
+            $('#base-delta-ev').text(stats.deltaEVchargingcost);
+            $('#base-ps').text(stats.deltaPS);
+            $('#base-ts').text(stats.deltatotalsurplus);
+            $('#base-cs-high').text(stats.deltaCShighflexiblecustomer);
+            $('#base-cs-mid').text(stats.deltaCSmidflexiblecustomer);
+            $('#base-cs-in').text(stats.deltaCSinflexiblecustomer);
+            $('#base-value').text(stats.valueofdynamicpricing);
+        }
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        });
+    </script>
+</body>
+
+</html>
