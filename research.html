@@ -83,10 +83,10 @@
             <p class="abstract">How much climate damage can farmers offset by changing varieties, irrigation and crops? We calibrate parsimonious process-based crop models for U.S. corn, soybeans and wheat to county yields over many years and climates, test them in years excluded from calibration, and use them to estimate the effects of past and future climate and how much adaptation can reduce projected losses.</p>
           </div>
           <div class="wp">
-            <p><span class="wp-title">Downscaling Global Weather: Temperature and Precipitation from ERA5 to an 800 m Grid</span></p>
+            <p><span class="wp-title">WeatherDownscale: Hourly 800 m Temperature and Precipitation from ERA5, Anywhere</span></p>
             <p class="coauthors">Sole-authored</p>
-            <p class="abstract">A deep-learning model that downscales ERA5 reanalysis temperature and precipitation from about 25 km to a 30-arc-second (about 800 m) grid, using terrain and other fine-scale information. It is trained on PRISM’s 800 m U.S. data, refined and validated with weather-station records, and being extended to a global map. The fields feed our crop-yield and energy-demand models, including crop-yield prediction for Rwanda with Sarah Benimana. A planned next step is to combine high-resolution weather with crop modeling to predict famine risk in Africa and other parts of the world.</p>
-            <p class="wp-note"><i>In progress.</i></p>
+            <p class="abstract">A terrain-aware neural network (an anchored residual U-Net) that turns ERA5 reanalysis (0.25°, hourly) into hourly and daily air temperature and precipitation on a 30-arc-second (about 800 m) grid. It is trained on two decades of PRISM data and on hourly weather stations across the continental United States, with satellite land-surface temperature as an experimental input. Tests on held-out years and stations show it improves on ERA5 with a standard elevation adjustment, and it is evaluated for transfer to Europe, Brazil, Africa and Hawaiʻi. A first data product covers Brazil, daily from 1995 to 2026, and rain-gauge networks in West and Southern Africa are being added for precipitation. The fields feed crop-yield forecasting, index-insurance and energy-demand models, including crop-yield prediction for Rwanda with Sarah Benimana. A planned next step is to combine high-resolution weather with crop modeling to predict famine risk in Africa and other parts of the world.</p>
+            <p class="wp-note"><i>Methods paper in preparation for <i>Geoscientific Model Development</i>; a data-product paper will follow.</i></p>
           </div>
           <div class="wp">
             <p><span class="wp-title">Experimental Commodity Markets with Storage</span></p>
