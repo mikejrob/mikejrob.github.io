@@ -259,3 +259,20 @@ a {
   margin-top: 15px;
   line-height: 1.8;
 }
+
+.student-news img {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 20px 10px 0;
+}
+
+@media (min-width: 768px) {
+  .student-news img {
+    float: left;
+  }
+  .student-news:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
