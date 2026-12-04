@@ -188,3 +188,74 @@ a {
   margin-bottom: 5px;
   min-width: 75px;
 }
+/* ADDED DECEMBER 2026 */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .navbar-default .navbar-nav > li > a {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 0.8em;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid #e5e5e5;
+  margin-top: 30px;
+  padding: 15px 15px 30px;
+  color: #777;
+  font-size: 0.85em;
+}
+
+.note {
+  color: #555;
+  font-size: 0.95em;
+}
+
+.publications .note {
+  margin: 10px 20px 20px;
+}
+
+.pub-section {
+  color: #31708F;
+  font-weight: bold;
+  margin: 25px 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.pub-extra {
+  font-size: 0.9em;
+  white-space: normal;
+}
+
+.wp-title {
+  color: #31708F;
+  font-weight: bold;
+}
+
+.wp-links {
+  margin: 5px 0;
+}
+
+.wp-note {
+  color: #555;
+  margin: 5px 0;
+}
+
+.now {
+  color: #555;
+}
+
+@media (min-width: 992px) {
+  .coauthor-cols {
+    columns: 2;
+    column-gap: 40px;
+  }
+  .coauthor-cols li {
+    break-inside: avoid;
+  }
+}
+
+.home-links {
+  margin-top: 15px;
+  line-height: 1.8;
+}
