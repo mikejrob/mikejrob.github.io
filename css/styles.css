@@ -276,3 +276,17 @@ a {
     clear: both;
   }
 }
+
+.coauthor-list li.with-photo {
+  display: flex;
+  align-items: center;
+}
+
+.student-photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
